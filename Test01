@@ -11,6 +11,8 @@ while True:
 	print("7: معادلة من الدرجة الثانية :")
 	print("8: حل جملة معادلتين")
 	print("9: حل جملة 3 معادلات ")
+	print("10: حساب قانون التوافيق (Combination) nCr:")
+	print("11: حساب قانون حساب التباديل بدون تكرار (Permutation) nPr:")
 	print("0 خروج")
 	choice = input("أكتب رقم الخيار: \n")
 	if choice == "1":
@@ -141,6 +143,42 @@ while True:
 			   print(f"y = {y}")
 			   print(f"z = {z}")
     		
+	elif choice == "10":
+		print("      nCr     ")
+		n =int(input("ادخل n:"))
+		p=int(input("أدخل r:"))
+		f1=1
+		f2=1
+		f3=1
+		for i in range(1, n+1):
+			f1 = f1 * i
+		for i in range(1,p+1):
+			f2 = f2 * i
+		for i in range(1,(n-p)+1):
+			f3 = f3 * i
+		C = int(f1 / (f3 * f2))
+		print(f"C = ", C)
+	elif choice == "11":
+		print("      nPr     ")
+		n =int(input("ادخل n:"))
+		r=int(input("أدخل r:"))
+		f1=1
+		f3=1
+		x = n - r
+		if(x== 0):
+			for i in range(1, n+1):
+				f1 = f1 * i
+			f3 = 1 		
+		elif(x< 0):
+			f3 = 1 ; f1= 0 
+		else:
+			for i in range(1, n+1):
+				f1 = f1 * i
+			for i in range(1,x+1):
+				f3 = f3 * i
+		P = int(f1 / f3 )
+		print("P =", P)
+
 	elif choice == "0":
 		print("تم إيقاف البرنامج، شكرا لاستعمالك ")
 		break
