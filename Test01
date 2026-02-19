@@ -1,0 +1,149 @@
+#Python
+while True:
+	import math
+	print("إختر العملية التي تريد تنفيذها:\n")
+	print("1: حساب محيط الدائرة:")
+	print("2: حساب محيط المستطيل:")
+	print("3: حساب مجموع الاعداد من 1 الى n")
+	print("4: جدول الضرب:")
+	print("5: مساحة مستطيل")
+	print("6: مساحة الدائرة :")
+	print("7: معادلة من الدرجة الثانية :")
+	print("8: حل جملة معادلتين")
+	print("9: حل جملة 3 معادلات ")
+	print("0 خروج")
+	choice = input("أكتب رقم الخيار: \n")
+	if choice == "1":
+		r = float(input("أدخل نصف القطر :"))
+		P = 2 * 3.14 * r
+		print("محيط الدائرة =", round(P,2))
+	elif choice == "2":
+		r = float(input("أدخل الطول :"))
+		n = float(input("أدخل العرض :"))
+		P = (r + n) * 2
+		print("محيط المستطيل =", P)
+	elif choice == "3":
+		n = int(input("أدخل العدد: "))
+		r = 0
+		print("المجموع :", end=" ")
+		for i in range(1, n +1):
+			r += i
+			if i < n:
+				print(i, "+", end=" ")
+			else:
+				print(i, "=", r)
+	
+	elif choice == "4":
+		n = float(input("أدخل العدد :"))
+		r = int(input("أدخل عدد العمليات:"))
+		while r <= 0:
+			print("عدد العمليات لايكون عدد سالب او معدوم اعد المحاولة :")
+			r = int(input("أدخل عدد العمليات من جديد :"))
+		print("نتائج جدول الضرب : \n")
+		for i in range(1, r + 1):
+			print(n, "*", i, "=", n * i)
+	elif choice == "5":
+		n = float(input("أدخل الطول:"))
+		r = float(input("أدخل العرض:"))
+		print("مساحة المستطيل =", r * n)
+	elif choice == "6":
+		r == float(input("أدخل نصف القطر :"))
+		print("مساحة الدائرة =", 3.14 * r * r)
+	elif choice == "7":
+		r = float(input("ادخل a="))
+		n = float(input("أدخل b="))
+		P = float(input("أدخل c="))
+		if r == 0:
+			if n == 0:
+				print("مجموعة الحلول هي كل الاعداد الحقيقية R")
+			else:
+				x = -n / P
+				print("المعادلة من الدرجة 1")
+				print("حلها :", x)
+				
+		else:
+			print("المعادلة من الدرجة 2 :")
+			print("حلها :")
+			D = n * n - 4 * r * P
+			if D == 0:
+				x = - n / (2 * r)
+				print("  x =", x)
+			elif D > 0:
+				x = (- n + (D ** 0.5)) / (2 * r)
+				k = (- n -  (D ** 0.5))  / (2 * r)
+				print("  x1 =", x)
+				print("  x2 =", k)
+			else:
+				print("لا يوجد حلول للمعادلة")
+	
+	elif choice == "8":
+		print(" |ax + by = k \n |cx + dy = f ")
+		a = float(input("أدخل a :"))
+		b = float(input("أدخل b :"))
+		k = float(input("أدخل k :"))
+		c=float(input("أدخل c:"))
+		d=float(input("أدخل d :"))
+		f=float(input("أدخل f :"))
+		if (b<0 and d<0):
+			g = b / d
+		elif (b>0 and d<0):
+			g = b / d
+		else:
+			g = -b / d
+		c = c*g
+		d=d*g
+		f=f*g
+		x = (f + k) / (c + a)
+		y = (f - c * x) / d
+		print("x =", round(x,2))
+		print("y =", round(y,2))
+	elif choice == "9":
+		print("| ax + by + cz = f1 \n| dx + ey + Fz = f2 \n| gx + hy + iz = f3 ")
+		a = float(input("Give a: "))
+		b = float(input("Give b: "))
+		c = float(input("Give c: "))
+		f1 = float(input("Give f1: "))
+		d = float(input("Give d: "))
+		e = float(input("Give e: "))
+		f = float(input("Give F: "))
+		f2 = float(input("Give f2: "))
+		g = float(input("Give g: "))
+		h = float(input("Give h: "))
+		i = float(input("Give i: "))
+		f3 = float(input("Give f3: "))
+		delta = (
+			a * (e * i - f * h)
+			- b * (d * i - f * g)
+			+ c * (d * h - e * g)
+		)
+		if delta ==0:
+			print("No unique solution (delta =0")
+		else:
+			   deltax = (
+			   	f1 * (e * i - f * h)
+			   	- b * (f2 * i - f * f3)
+			   	+ c * (f2 * h - e * f3)
+			   )
+			   deltay = (
+			  	 a * (f2 * i - f * f3)
+			   	- f1 * (d * i - f * g)
+			   	+ c * (d * f3 - f2 * g)
+			   )
+			   deltaz = (
+			   	a * (e * f3 - f2 * h)
+			   	- b * (d * f3 - f2 * g)
+			   	+ f1 * (d * h - e * g)
+			   )
+			   x = deltax / delta
+			   y = deltay / delta
+			   z = deltaz / delta
+			   print(f"x = {x}")
+			   print(f"y = {y}")
+			   print(f"z = {z}")
+    		
+	elif choice == "0":
+		print("تم إيقاف البرنامج، شكرا لاستعمالك ")
+		break
+	else:
+		print("خيار غير صالح، حاول مرة اخرى!")
+	print("\n-------------------------------------\n")
